@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  background: #020202;
+  color: #E8F4F8;
+  font-family: 'DM Mono', 'IBM Plex Mono', monospace;
+  overflow-x: hidden;
+  /* cursor: none; — enabled after preloader */
+}
+
+body.cursor-ready { cursor: none !important; }
+body.cursor-ready *, body.cursor-ready *::before, body.cursor-ready *::after {
+  cursor: none !important;
+}
+
+/* Lenis */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ── Typography ── */
+.font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+.font-mono    { font-family: 'DM Mono', monospace; }
+
+/* ── Grain overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ── Selection ── */
+::selection { background: #00D9FF; color: #020202; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #020202; }
+::-webkit-scrollbar-thumb { background: #00D9FF33; }
+
+/* ── WebGL canvas ── */
+#webgl-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Word clip reveal ── */
+.word-clip-wrap { overflow: hidden; display: inline-block; }
+.word-clip      { display: inline-block; will-change: transform; }
+
+/* ── Preloader ── */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #020202;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+#preloader-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: 0.15em;
+  color: #E8F4F8;
+  display: flex;
+  gap: 0.05em;
+}
+
+#preloader-name .pl { display: inline-block; opacity: 0; transform: translateY(30px); }
+
+#preloader-bar-wrap {
+  width: 200px;
+  height: 1px;
+  background: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+#preloader-bar {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  width: 0%;
+  background: #00D9FF;
+}
+
+/* ── Cursor ── */
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid #00D9FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+#cursor-dot {
+  position: fixed;
+  width: 5px; height: 5px;
+  background: #00D9FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100000;
+  top: 0; left: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Sections ── */
+section { position: relative; z-index: 1; }
+
+/* ── Accent line draw ── */
+.line-draw {
+  height: 1px;
+  background: linear-gradient(90deg, #00D9FF, #9B6DFF);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ── Horizontal scroll track ── */
+.h-track {
+  display: flex;
+  width: 300vw;
+  height: 100vh;
+}
+.h-panel {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 8vw;
+}
+
+/* ── Work rows ── */
+.work-row {
+  border-top: 1px solid #1a1a1a;
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.work-row::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%; height: 1px;
+  background: linear-gradient(90deg, #00D9FF, #9B6DFF);
+  transition: width 0s;
+}
+.work-row.line-in::after { transition: width 0.8s cubic-bezier(0.76,0,0.24,1); width: 100%; }
+
+/* ── Skill tags ── */
+.skill-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  border: 1px solid #2a2a2a;
+  padding: 0.4rem 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  transition: border-color 0.3s, color 0.3s;
+}
+.skill-tag:hover { border-color: #00D9FF; color: #00D9FF; }
+
+/* ── Utility ── */
+.text-accent { color: #00D9FF; }
+.text-violet { color: #9B6DFF; }
+.text-ice    { color: #E8F4F8; }
+.text-dim    { color: #444; }
+.text-muted  { color: #666; }
+
+/* ── Mobile fallback: no WebGL ── */
+@media (max-width: 768px) {
+  .webgl-hero-fallback {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, #00D9FF0A 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 70%, #9B6DFF08 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+  }
+}
